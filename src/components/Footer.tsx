@@ -26,7 +26,7 @@ const Footer = () => {
           </div>
           <div className="flex items-center gap-2 bg-white/20 backdrop-blur-lg rounded-full px-6 py-3">
             <span className="text-xl">👥</span>
-            <span className="font-semibold">9 Participants</span>
+            <span className="font-semibold">10 Participants</span>
           </div>
         </div>
 

@@ -54,6 +54,12 @@ const participants = [
     presentationUrl: "https://gamma.app/docs/Les-8-Formes-dIntelligence-de-Howard-Gardner-Focus-sur-lIntellige-lo5657l6d9y3rbq",
     intelligence: "Intelligence Focalisée",
     color: "hsl(180, 60%, 55%)"
+  },
+  {
+    name: "Prince",
+    presentationUrl: "https://gamma.app/docs/La-theorie-des-intelligences-multiples-de-Howard-Gardner-xdw2huq8wpw47o7",
+    intelligence: "Théorie des Intelligences Multiples",
+    color: "hsl(100, 60%, 50%)"
   }
 ];
 
@@ -73,7 +79,7 @@ const ParticipantsSection = () => {
           <div className="mt-8 inline-flex items-center gap-4 bg-primary/10 backdrop-blur-lg rounded-full px-8 py-4">
             <span className="text-2xl">🎓</span>
             <span className="font-semibold text-lg text-primary">
-              9 présentations extraordinaires à découvrir
+              10 présentations extraordinaires à découvrir
             </span>
             <span className="text-2xl">🚀</span>
           </div>
