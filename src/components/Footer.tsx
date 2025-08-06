@@ -42,6 +42,15 @@ const Footer = () => {
         </div>
 
         <div className="mt-8 text-center">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
+            <a 
+              href="/presentations" 
+              className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-lg rounded-full px-6 py-3 hover:bg-white/30 transition-colors duration-200 text-white font-semibold"
+            >
+              <span className="text-lg">👋</span>
+              <span>Nos Présentations Personnelles</span>
+            </a>
+          </div>
           <div className="inline-flex items-center gap-4 text-2xl">
             <span className="animate-bounce-gentle">🎉</span>
             <span className="animate-bounce-gentle" style={{ animationDelay: '0.2s' }}>✨</span>
