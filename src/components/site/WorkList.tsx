@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 
-type Item = { name: string; topic: string; url: string };
+type Item = { name: string; topic: string; url: string; image?: { src: string; alt: string } };
 
 const WorkList = ({ items }: { items: Item[] }) => (
   <ul className="grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2">
@@ -12,9 +12,18 @@ const WorkList = ({ items }: { items: Item[] }) => (
           rel="noopener noreferrer"
           className="group flex items-center gap-4 p-5 transition-colors hover:bg-secondary"
         >
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary font-display text-lg text-primary-foreground">
-            {it.name.charAt(0)}
-          </span>
+          {it.image ? (
+            <img
+              src={it.image.src}
+              alt={it.image.alt}
+              loading="lazy"
+              className="h-11 w-11 shrink-0 rounded-md border border-border object-cover"
+            />
+          ) : (
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary font-display text-lg text-primary-foreground">
+              {it.name.charAt(0)}
+            </span>
+          )}
           <span className="min-w-0 flex-1">
             <span className="block font-semibold text-foreground">{it.name}</span>
             <span className="block truncate text-sm text-muted-foreground">{it.topic}</span>
