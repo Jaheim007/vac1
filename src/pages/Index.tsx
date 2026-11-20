@@ -4,7 +4,7 @@ import { ArrowRight, X } from "lucide-react";
 import SiteHeader from "@/components/site/SiteHeader";
 import WorkList from "@/components/site/WorkList";
 import Footer from "@/components/Footer";
-import { gallery, intelligences, intelligenceWork } from "@/data/content";
+import { gallery, intelligences, intelligenceWork, intelligenceIllustrations } from "@/data/content";
 
 const Index = () => {
   const [lightbox, setLightbox] = useState<number | null>(null);
@@ -60,13 +60,23 @@ const Index = () => {
           </div>
           <div className="mt-14 grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
             {intelligences.map((i) => (
-              <article key={i.n} className="bg-card p-7">
+              <article key={i.n} className="min-w-0 bg-card">
+                <img
+                  src={intelligenceIllustrations[i.n]?.src}
+                  alt={intelligenceIllustrations[i.n]?.alt ?? i.title}
+                  loading="lazy"
+                  width={640}
+                  height={640}
+                  className="aspect-square w-full object-cover"
+                />
+                <div className="p-6">
                 <span className="font-display text-sm text-accent">{i.n}</span>
-                <h3 className="mt-3 text-lg font-semibold">{i.title}</h3>
+                <h3 className="mt-3 break-words text-lg font-semibold">{i.title}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{i.text}</p>
                 <ul className="mt-4 space-y-1 text-sm text-foreground/80">
                   {i.examples.map((e) => <li key={e}>— {e}</li>)}
                 </ul>
+                </div>
               </article>
             ))}
           </div>

@@ -2,6 +2,25 @@ import g1 from "@/assets/graduation-1.jpg.asset.json";
 import g2 from "@/assets/graduation-2.jpg.asset.json";
 import g3 from "@/assets/graduation-3.jpg.asset.json";
 import g4 from "@/assets/graduation-4.jpg.asset.json";
+import linguistic from "@/assets/intelligence-linguistique.webp.asset.json";
+import logical from "@/assets/intelligence-logique.webp.asset.json";
+import spatial from "@/assets/intelligence-spatiale.webp.asset.json";
+import bodily from "@/assets/intelligence-corporelle.webp.asset.json";
+import musical from "@/assets/intelligence-musicale.webp.asset.json";
+import interpersonal from "@/assets/intelligence-interpersonnelle.webp.asset.json";
+import intrapersonal from "@/assets/intelligence-intrapersonnelle.webp.asset.json";
+import naturalist from "@/assets/intelligence-naturaliste.webp.asset.json";
+
+export const intelligenceIllustrations: Record<string, { src: string; alt: string }> = {
+  "01": { src: linguistic.url, alt: "Livre ouvert et bulle de dialogue, illustration de l'intelligence linguistique" },
+  "02": { src: logical.url, alt: "Règle, compas et formes géométriques" },
+  "03": { src: spatial.url, alt: "Crayon, cube en perspective et carte pliée" },
+  "04": { src: bodily.url, alt: "Enfant jouant au football" },
+  "05": { src: musical.url, alt: "Djembé et notes de musique" },
+  "06": { src: interpersonal.url, alt: "Deux personnes qui discutent" },
+  "07": { src: intrapersonal.url, alt: "Journal, stylo et miroir, symboles de la connaissance de soi" },
+  "08": { src: naturalist.url, alt: "Feuille, plante en pot et coccinelle" },
+};
 
 export const gallery = [
   { src: g1.url, alt: "Les diplômés des Vacances Intelligentes avec leurs certificats, en salle" },
