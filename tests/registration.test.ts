@@ -9,13 +9,36 @@ const valid = {
   guardian_name: "Test responsable",
   guardian_email: "test@example.com",
   guardian_phone: "+225 0102030405",
-  interests: ["sites"],
+  guardian_whatsapp: "+225 0708091011",
   privacy_acknowledged: true,
   guardian_consent: true,
   website: "",
 };
 
 describe("parent and child programme registration", () => {
+  test("stores separate phone and WhatsApp contact numbers", () => {
+    const result = registrationSchema.safeParse(valid);
+    expect(result.success).toBe(true);
+    if (result.success) {
+      expect(result.data.guardian_phone).toBe("+225 0102030405");
+      expect(result.data.guardian_whatsapp).toBe("+225 0708091011");
+    }
+  });
+  test("accepts registration without interests", () => {
+    const result = registrationSchema.safeParse(valid);
+    expect(result.success).toBe(true);
+    if (result.success) expect(result.data.interests).toEqual([]);
+  });
+  test("rejects an invalid WhatsApp number", () => {
+    expect(registrationSchema.safeParse({ ...valid, guardian_whatsapp: "not a number" }).success).toBe(false);
+    expect(registrationSchema.safeParse({ ...valid, guardian_whatsapp: "+ (1) -" }).success).toBe(false);
+  });
+  test("keeps contact numbers optional for existing registrations", () => {
+    const { guardian_whatsapp, ...previousForm } = valid;
+    const result = registrationSchema.safeParse({ ...previousForm, guardian_phone: "" });
+    expect(result.success).toBe(true);
+    if (result.success) expect(result.data.guardian_whatsapp).toBe("");
+  });
   test("accepts a parent registration", () => {
     const result = registrationSchema.safeParse(valid);
     expect(result.success).toBe(true);

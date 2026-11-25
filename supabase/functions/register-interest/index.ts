@@ -42,7 +42,8 @@ Deno.serve(async (request) => {
     const { website: _website, ...validated } = parsed.data;
     const { data: saved, error } = await database.from("registration_requests").insert({
       ...validated, participant_age: validated.participant_age ?? null,
-      guardian_phone: validated.guardian_phone || null, abuse_key: abuseKey,
+      guardian_phone: validated.guardian_phone || null,
+      guardian_whatsapp: validated.guardian_whatsapp || null, abuse_key: abuseKey,
     }).select("id").single();
     if (error || !saved) return reply(503, { error: "Votre demande n'a pas pu être enregistrée. Réessayez." });
     return reply(201, { success: true, reference: saved.id });

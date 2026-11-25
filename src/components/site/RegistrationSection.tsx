@@ -9,7 +9,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { supabase } from "@/integrations/supabase/client";
 import { gallery } from "@/data/content";
-import { interestOptions, registrationSchema, type RegistrationInput } from "../../../supabase/functions/register-interest/schema";
+import { registrationSchema, type RegistrationInput } from "../../../supabase/functions/register-interest/schema";
 
 const RegistrationSection = () => {
   const token = useRef(crypto.randomUUID());
@@ -20,7 +20,7 @@ const RegistrationSection = () => {
     resolver: zodResolver(registrationSchema),
     defaultValues: {
       submission_token: token.current, applicant_type: "parent", participant_first_name: "", participant_age: "",
-      guardian_name: "", guardian_email: "", guardian_phone: "", interests: [], privacy_acknowledged: false,
+      guardian_name: "", guardian_email: "", guardian_phone: "", guardian_whatsapp: "", privacy_acknowledged: false,
       guardian_consent: false, website: "",
     },
   });
@@ -81,7 +81,7 @@ const RegistrationSection = () => {
               <p className="mt-4 text-sm text-muted-foreground">Référence : <span className="font-mono text-foreground">{reference.slice(0, 8).toUpperCase()}</span></p>
               <Button variant="outline" className="mt-6" onClick={() => {
                 token.current = crypto.randomUUID();
-                reset({ submission_token: token.current, applicant_type: "parent", participant_first_name: "", participant_age: "", guardian_name: "", guardian_email: "", guardian_phone: "", interests: [], privacy_acknowledged: false, guardian_consent: false, website: "" });
+                reset({ submission_token: token.current, applicant_type: "parent", participant_first_name: "", participant_age: "", guardian_name: "", guardian_email: "", guardian_phone: "", guardian_whatsapp: "", privacy_acknowledged: false, guardian_consent: false, website: "" });
                 setReference(null);
               }}>Une autre demande <ArrowRight /></Button>
             </div>
@@ -131,35 +131,25 @@ const RegistrationSection = () => {
                       <Input id="guardian-name" autoComplete="section-guardian name" maxLength={100} className="mt-2" {...register("guardian_name")} {...inputA11y("guardian_name")} />
                       {errorFor("guardian_name")}
                     </div>
+                    <div>
+                      <Label htmlFor="guardian-email">E-mail du responsable *</Label>
+                      <Input id="guardian-email" type="email" autoComplete="section-guardian email" maxLength={254} className="mt-2" {...register("guardian_email")} {...inputA11y("guardian_email")} />
+                      {errorFor("guardian_email")}
+                    </div>
                     <div className="grid gap-4 sm:grid-cols-2">
-                      <div>
-                        <Label htmlFor="guardian-email">E-mail du responsable *</Label>
-                        <Input id="guardian-email" type="email" autoComplete="section-guardian email" maxLength={254} className="mt-2" {...register("guardian_email")} {...inputA11y("guardian_email")} />
-                        {errorFor("guardian_email")}
-                      </div>
                       <div>
                         <Label htmlFor="guardian-phone">Téléphone <span className="font-normal text-muted-foreground">(facultatif)</span></Label>
                         <Input id="guardian-phone" type="tel" autoComplete="section-guardian tel" maxLength={30} className="mt-2" {...register("guardian_phone")} {...inputA11y("guardian_phone")} />
                         {errorFor("guardian_phone")}
                       </div>
+                      <div>
+                        <Label htmlFor="guardian-whatsapp">WhatsApp <span className="font-normal text-muted-foreground">(facultatif)</span></Label>
+                        <Input id="guardian-whatsapp" type="tel" inputMode="tel" autoComplete="off" maxLength={30} className="mt-2" {...register("guardian_whatsapp")} {...inputA11y("guardian_whatsapp")} />
+                        {errorFor("guardian_whatsapp")}
+                      </div>
                     </div>
                   </div>
                 </div>
-
-                <fieldset>
-                  <legend className="mb-4 text-sm font-semibold text-primary">{parent ? "Ses envies" : "Tes envies"} <span className="font-normal text-muted-foreground">(facultatif)</span></legend>
-                  <Controller control={control} name="interests" render={({ field }) => (
-                    <div className="grid gap-4 sm:grid-cols-2">
-                      {interestOptions.map((option) => (
-                        <div key={option.value} className="flex items-start gap-3">
-                          <Checkbox id={`interest-${option.value}`} checked={field.value.includes(option.value)} onCheckedChange={(checked) => field.onChange(checked ? [...field.value, option.value] : field.value.filter((value) => value !== option.value))} />
-                          <Label htmlFor={`interest-${option.value}`} className="cursor-pointer leading-snug">{option.label}</Label>
-                        </div>
-                      ))}
-                    </div>
-                  )} />
-                  {errorFor("interests")}
-                </fieldset>
 
                 <div className="space-y-4 border-t border-border pt-6">
                   <div className="flex items-start gap-3">

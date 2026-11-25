@@ -23,6 +23,7 @@ export type Database = {
           guardian_email: string
           guardian_name: string
           guardian_phone: string | null
+          guardian_whatsapp: string | null
           id: string
           interests: string[]
           participant_age: number | null
@@ -40,6 +41,7 @@ export type Database = {
           guardian_email: string
           guardian_name: string
           guardian_phone?: string | null
+          guardian_whatsapp?: string | null
           id?: string
           interests?: string[]
           participant_age?: number | null
@@ -57,6 +59,7 @@ export type Database = {
           guardian_email?: string
           guardian_name?: string
           guardian_phone?: string | null
+          guardian_whatsapp?: string | null
           id?: string
           interests?: string[]
           participant_age?: number | null

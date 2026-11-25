@@ -1,0 +1,2 @@
+ALTER TABLE public.registration_requests ADD COLUMN guardian_whatsapp text;
+ALTER TABLE public.registration_requests ADD CONSTRAINT registration_requests_guardian_whatsapp_valid CHECK (guardian_whatsapp IS NULL OR (char_length(guardian_whatsapp) BETWEEN 6 AND 30 AND guardian_whatsapp ~ '^[+0-9() .-]+$' AND char_length(regexp_replace(guardian_whatsapp, '[^0-9]', '', 'g')) >= 6));

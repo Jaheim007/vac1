@@ -1,5 +1,10 @@
 # Current request
 
+- [ ] Remove the interests section; retain guardian name, email and telephone, and add a separate WhatsApp contact number.
+- [ ] Save and validate the WhatsApp contact privately; verify parent/child submissions and phone/desktop layouts.
+
+## Previous registration update
+
 - [x] Remove the large blue video overlay while retaining preview pause and film opening controls.
 - [x] Add private Supabase registration requests for parent and young-person submissions, with guardian contact and validated inputs.
 - [x] Replace all eight intelligence illustrations with a cohesive, more expressive editorial set.
