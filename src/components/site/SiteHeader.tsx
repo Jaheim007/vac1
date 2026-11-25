@@ -8,7 +8,6 @@ const links = [
   { href: "/#sites", label: "Leurs sites" },
   { href: "/#video", label: "Le film" },
   { href: "/#programme", label: "Programme" },
-  { href: "/#travaux", label: "Travaux" },
   { href: "/#galerie", label: "Galerie" },
   { href: "/presentations", label: "Présentations" },
 ];

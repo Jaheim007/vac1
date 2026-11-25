@@ -1,16 +1,14 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 import SiteHeader from "@/components/site/SiteHeader";
-import WorkList from "@/components/site/WorkList";
 import WebsiteShowcase from "@/components/site/WebsiteShowcase";
 import CelebrationVideo from "@/components/site/CelebrationVideo";
 import RegistrationSection from "@/components/site/RegistrationSection";
 import Footer from "@/components/Footer";
-import { gallery, intelligences, intelligenceWork, intelligenceIllustrations, childrenWebsites, personalWork } from "@/data/content";
+import { gallery, intelligences, intelligenceIllustrations, childrenWebsites, personalWork } from "@/data/content";
 
 const Index = () => {
   const [lightbox, setLightbox] = useState<number | null>(null);
@@ -49,7 +47,7 @@ const Index = () => {
 
       <div className="border-b border-border bg-background">
         <dl className="container grid grid-cols-3 divide-x divide-border py-6">
-          {[[childrenWebsites.length, "Sites créés"], [intelligences.length, "Intelligences"], [intelligenceWork.length + personalWork.length, "Présentations"]].map(([value, label]) => (
+          {[[childrenWebsites.length, "Sites créés"], [intelligences.length, "Intelligences"], [personalWork.length, "Présentations"]].map(([value, label]) => (
             <div key={label} className="flex flex-col items-center gap-1 px-1 md:flex-row md:justify-center md:gap-4">
               <dt className="font-display text-3xl text-primary md:text-4xl">{value}</dt>
               <dd className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground sm:text-xs">{label}</dd>
@@ -95,23 +93,6 @@ const Index = () => {
               </article>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* Travaux */}
-      <section id="travaux" className="scroll-mt-16 bg-secondary py-20 md:py-28">
-        <div data-reveal className="container">
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">Travaux</p>
-          <h2 className="mt-3 font-display text-4xl md:text-5xl">Les présentations des participants</h2>
-          <p className="mt-4 max-w-2xl text-muted-foreground md:text-lg">
-            Chacun a préparé et présenté son propre support sur son type d'intelligence.
-          </p>
-          <div className="mt-12">
-            <WorkList items={intelligenceWork} />
-          </div>
-          <Link to="/presentations" className="mt-8 inline-flex items-center gap-2 font-semibold text-primary hover:underline">
-            Voir aussi les présentations personnelles <ArrowRight className="h-4 w-4" />
-          </Link>
         </div>
       </section>
 

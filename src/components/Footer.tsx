@@ -15,7 +15,6 @@ const Footer = () => (
           <li><a href="/#sites" className="hover:underline">Les sites des enfants</a></li>
           <li><a href="/#video" className="hover:underline">Le film de la célébration</a></li>
           <li><a href="/#programme" className="hover:underline">Le programme</a></li>
-          <li><a href="/#travaux" className="hover:underline">Travaux des participants</a></li>
           <li><a href="/#galerie" className="hover:underline">Galerie</a></li>
           <li><a href="/presentations" className="hover:underline">Présentations personnelles</a></li>
         </ul>

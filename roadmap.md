@@ -1,5 +1,9 @@
 # Current request
 
+- [x] Remove the participant intelligence presentations section and its navigation links; keep the personal presentations page.
+
+## Previous mandatory contact update
+
 - [x] Require telephone and WhatsApp numbers for both parent and child registration; preserve existing requests.
 - [x] Verify missing contacts are rejected and valid requests still save privately.
 
@@ -32,4 +36,4 @@
 ## Earlier request
 
 - [x] Add eight coordinated, hand-printed-style intelligence illustrations.
-- [ ] Add authentic images from participants' presentations. Blocked: Gamma denies automated access; awaiting screenshots requested from the user. Keep existing presentation links unchanged.
+- Superseded: authentic images for the participant intelligence presentations section are no longer needed following its removal.
