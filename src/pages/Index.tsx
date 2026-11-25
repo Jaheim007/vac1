@@ -1,10 +1,13 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import SiteHeader from "@/components/site/SiteHeader";
 import WorkList from "@/components/site/WorkList";
+import WebsiteShowcase from "@/components/site/WebsiteShowcase";
+import CelebrationVideo from "@/components/site/CelebrationVideo";
 import Footer from "@/components/Footer";
-import { gallery, intelligences, intelligenceWork, intelligenceIllustrations } from "@/data/content";
+import { gallery, intelligences, intelligenceWork, intelligenceIllustrations, childrenWebsites, personalWork } from "@/data/content";
 
 const Index = () => {
   const [lightbox, setLightbox] = useState<number | null>(null);
@@ -14,37 +17,44 @@ const Index = () => {
       <SiteHeader />
 
       {/* Hero */}
+      <main>
       <section className="relative overflow-hidden bg-primary text-primary-foreground">
-        <img src={gallery[0].src} alt="" className="absolute inset-0 h-full w-full object-cover opacity-25" />
-        <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/90 to-primary/40" />
-        <div className="container relative py-24 md:py-36">
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-primary-foreground/70">
-            Hacktualiz · Journée 1
+        <img src={gallery[1].src} alt="" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-center" />
+        <div className="hero-overlay absolute inset-0" />
+        <div className="container relative py-10 md:py-16 lg:py-20">
+          <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-widest text-primary-foreground/80">
+            <span aria-hidden="true" className="h-px w-8 bg-accent" /> Hacktualiz · La nouvelle génération
           </p>
-          <h1 className="mt-5 max-w-3xl font-display text-5xl leading-[1.05] md:text-7xl">
+          <h1 className="mt-5 max-w-2xl font-display text-5xl leading-[1.05] md:text-6xl lg:text-7xl">
             Vacances Intelligentes
           </h1>
-          <p className="mt-6 max-w-xl text-lg text-primary-foreground/80">
-            Les 8 types d'intelligences selon Howard Gardner. Chaque participant a découvert la sienne — et l'a présentée.
+          <p className="mt-5 max-w-md text-base leading-relaxed text-primary-foreground/90 md:text-lg">
+            Des talents qui se révèlent. Des idées qui prennent vie. Les enfants et ados vous ouvrent les portes de leurs créations.
           </p>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <a href="#travaux" className="inline-flex items-center gap-2 rounded-md bg-accent px-6 py-3 font-semibold text-accent-foreground transition-opacity hover:opacity-90">
-              Voir les travaux <ArrowRight className="h-4 w-4" />
-            </a>
-            <a href="#galerie" className="inline-flex items-center rounded-md border border-primary-foreground/30 px-6 py-3 font-semibold transition-colors hover:bg-primary-foreground/10">
-              Galerie
-            </a>
+          <div className="mt-7 flex flex-wrap gap-3 md:mt-8">
+            <Button asChild size="lg" className="bg-accent px-5 font-semibold text-accent-foreground hover:bg-accent/90">
+              <a href="#sites">Découvrir leurs sites <ArrowRight /></a>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="border-primary-foreground/40 bg-transparent px-5 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground">
+              <a href="#video">Voir le film</a>
+            </Button>
           </div>
-          <dl className="mt-16 grid max-w-lg grid-cols-3 gap-6 border-t border-primary-foreground/20 pt-8">
-            {[["8", "Intelligences"], ["10", "Participants"], ["20", "Présentations"]].map(([v, l]) => (
-              <div key={l}>
-                <dt className="font-display text-4xl">{v}</dt>
-                <dd className="mt-1 text-xs uppercase tracking-wider text-primary-foreground/70">{l}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
       </section>
+
+      <div className="border-b border-border bg-background">
+        <dl className="container grid grid-cols-3 divide-x divide-border py-6">
+          {[[childrenWebsites.length, "Sites créés"], [intelligences.length, "Intelligences"], [intelligenceWork.length + personalWork.length, "Présentations"]].map(([value, label]) => (
+            <div key={label} className="flex flex-col items-center gap-1 px-1 md:flex-row md:justify-center md:gap-4">
+              <dt className="font-display text-3xl text-primary md:text-4xl">{value}</dt>
+              <dd className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground sm:text-xs">{label}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <WebsiteShowcase />
+      <CelebrationVideo />
 
       {/* Programme */}
       <section id="programme" className="scroll-mt-16 py-20 md:py-28">
@@ -131,6 +141,7 @@ const Index = () => {
         </div>
       )}
 
+      </main>
       <Footer />
     </div>
   );

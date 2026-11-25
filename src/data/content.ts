@@ -10,6 +10,72 @@ import musical from "@/assets/intelligence-musicale.webp.asset.json";
 import interpersonal from "@/assets/intelligence-interpersonnelle.webp.asset.json";
 import intrapersonal from "@/assets/intelligence-intrapersonnelle.webp.asset.json";
 import naturalist from "@/assets/intelligence-naturaliste.webp.asset.json";
+import davidWebsite from "@/assets/david-website.webp.asset.json";
+import benoitWebsite from "@/assets/benoit-website.webp.asset.json";
+import malikaWebsite from "@/assets/malika-website.webp.asset.json";
+import jeanChristWebsite from "@/assets/generation-website.webp.asset.json";
+import zoeWebsite from "@/assets/yoan-website.webp.asset.json";
+import isaacWebsite from "@/assets/isaac-website.webp.asset.json";
+import ceremonyVideo from "@/assets/ceremony-celebration.mp4.asset.json";
+import ceremonyCover from "@/assets/ceremony-celebration.webp.asset.json";
+
+export const childrenWebsites = [
+  {
+    name: "David",
+    title: "Mon univers créatif",
+    description: "Un livre, un coach virtuel et des projets pour construire ses rêves.",
+    url: "https://david-creative-hub-99.lovable.app",
+    image: { src: davidWebsite.url, alt: "Aperçu du site de David : son univers créatif et son portrait" },
+    category: "Création & innovation",
+  },
+  {
+    name: "Benoît",
+    title: "Des idées au numérique",
+    description: "Ses premiers projets web, son livre et un chatbot dédié à la santé.",
+    url: "https://benoits-digital-launch-48.lovable.app",
+    image: { src: benoitWebsite.url, alt: "Aperçu du site de Benoît et de ses projets numériques" },
+    category: "Technologie & projets",
+  },
+  {
+    name: "Malika",
+    title: "L'audace de créer",
+    description: "L'univers d'une entrepreneuse créative, entre livre et projets personnels.",
+    url: "https://malikas-digital-space-50.lovable.app",
+    image: { src: malikaWebsite.url, alt: "Aperçu du site de Malika Koné, entrepreneuse créative" },
+    category: "Créativité & ambition",
+  },
+  {
+    name: "Jean-Christ",
+    title: "Le choix de ma génération",
+    description: "La créativité et la foi au cœur d'un projet qui veut inspirer sa génération.",
+    url: "https://lechoixdemageneration1-57.lovable.app",
+    image: { src: jeanChristWebsite.url, alt: "Aperçu du site Le choix de ma génération de Jean-Christ" },
+    category: "Écriture & inspiration",
+  },
+  {
+    name: "Zoé",
+    title: "Le hacker rêveur",
+    description: "Des histoires, du code et des inventions imaginés par le petit hacker d'Abidjan.",
+    url: "https://le-hackeur-yoan.lovable.app",
+    image: { src: zoeWebsite.url, alt: "Aperçu du site Zoé le Hacker Rêveur, jeune créateur d'Abidjan" },
+    category: "Code & imagination",
+  },
+  {
+    name: "Isaac",
+    title: "La créativité en action",
+    description: "Un livre, des bots utiles et des créations qui donnent vie à ses idées.",
+    url: "https://vac-intell-isaac-90.lovable.app",
+    image: { src: isaacWebsite.url, alt: "Aperçu du site Vacances Intelligentes d'Isaac et de ses créations" },
+    category: "Projets & invention",
+  },
+];
+
+export const celebration = {
+  src: ceremonyVideo.url,
+  poster: ceremonyCover.url,
+  title: "La célébration des Vacances Intelligentes",
+  description: "Participants et encadrants réunis autour du gâteau pendant la cérémonie de clôture.",
+};
 
 export const intelligenceIllustrations: Record<string, { src: string; alt: string }> = {
   "01": { src: linguistic.url, alt: "Livre ouvert et bulle de dialogue, illustration de l'intelligence linguistique" },

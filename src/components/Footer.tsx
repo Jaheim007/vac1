@@ -12,6 +12,8 @@ const Footer = () => (
       <div>
         <h4 className="text-xs font-semibold uppercase tracking-widest text-primary-foreground/60">Navigation</h4>
         <ul className="mt-4 space-y-2 text-sm">
+          <li><a href="/#sites" className="hover:underline">Les sites des enfants</a></li>
+          <li><a href="/#video" className="hover:underline">Le film de la célébration</a></li>
           <li><a href="/#programme" className="hover:underline">Le programme</a></li>
           <li><a href="/#travaux" className="hover:underline">Travaux des participants</a></li>
           <li><a href="/#galerie" className="hover:underline">Galerie</a></li>
