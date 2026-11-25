@@ -1,5 +1,12 @@
 # Current request
 
+- [x] Expand the showcase to all ten supplied websites, with authentic previews for the four new entries.
+- [x] Add an animated, silent video preview and a larger player with sound and native controls.
+- [x] Add restrained entrance and scroll animations that respect reduced-motion preferences.
+- [x] Verify all website links, video opening/closing, motion preferences, and phone/desktop layouts.
+
+## Previous showcase update
+
 - [x] Showcase the six children's websites before the existing programme and presentations.
 - [x] Add the uploaded ceremony video with a lightweight, browser-compatible player.
 - [x] Refresh the page's visual hierarchy while retaining the existing content and Hacktualiz identity.

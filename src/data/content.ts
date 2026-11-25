@@ -16,8 +16,13 @@ import malikaWebsite from "@/assets/malika-website.webp.asset.json";
 import jeanChristWebsite from "@/assets/generation-website.webp.asset.json";
 import zoeWebsite from "@/assets/yoan-website.webp.asset.json";
 import isaacWebsite from "@/assets/isaac-website.webp.asset.json";
+import kadioWebsite from "@/assets/kadio-website.webp.asset.json";
+import ryanWebsite from "@/assets/ryan-website.webp.asset.json";
+import euniceWebsite from "@/assets/eunice-website.webp.asset.json";
+import jasonWebsite from "@/assets/jason-website.webp.asset.json";
 import ceremonyVideo from "@/assets/ceremony-celebration.mp4.asset.json";
 import ceremonyCover from "@/assets/ceremony-celebration.webp.asset.json";
+import ceremonyPreview from "@/assets/celebration-preview.mp4.asset.json";
 
 export const childrenWebsites = [
   {
@@ -68,10 +73,43 @@ export const childrenWebsites = [
     image: { src: isaacWebsite.url, alt: "Aperçu du site Vacances Intelligentes d'Isaac et de ses créations" },
     category: "Projets & invention",
   },
+  {
+    name: "Mardochée Kadio",
+    title: "Vision d'avenir",
+    description: "Un livre pour réveiller les rêves, des sites web et des chatbots pour les concrétiser.",
+    url: "https://kadio-creator-hub-03.lovable.app",
+    image: { src: kadioWebsite.url, alt: "Aperçu du site de Mardochée Kadio et de son univers Vision d'avenir" },
+    category: "Vision & création",
+  },
+  {
+    name: "Ryan",
+    title: "Entre histoires et technologie",
+    description: "Un univers d'écrivain et de créateur, avec un premier livre et des projets numériques.",
+    url: "https://ryan-lovable-showcase-94.lovable.app",
+    image: { src: ryanWebsite.url, alt: "Aperçu du site de Ouattara Ryan, écrivain et créateur" },
+    category: "Écriture & numérique",
+  },
+  {
+    name: "Hanniel Eunice",
+    title: "Un univers qui lui ressemble",
+    description: "Son premier livre, des chatbots et des créations portés par ses rêves d'entrepreneure.",
+    url: "https://eunice-creative-space-78.lovable.app",
+    image: { src: euniceWebsite.url, alt: "Aperçu du site de Hanniel Eunice et de ses projets créatifs" },
+    category: "Projets & expression",
+  },
+  {
+    name: "Jason",
+    title: "Créer, écrire, connecter",
+    description: "Des projets web, un livre et un espace de conversation pour donner vie aux idées.",
+    url: "https://jason-kouaho-hub-23.lovable.app",
+    image: { src: jasonWebsite.url, alt: "Aperçu du site de Jason Kouaho, créateur et écrivain" },
+    category: "Technologie & écriture",
+  },
 ];
 
 export const celebration = {
   src: ceremonyVideo.url,
+  preview: ceremonyPreview.url,
   poster: ceremonyCover.url,
   title: "La célébration des Vacances Intelligentes",
   description: "Participants et encadrants réunis autour du gâteau pendant la cérémonie de clôture.",

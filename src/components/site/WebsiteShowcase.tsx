@@ -5,7 +5,7 @@ import { childrenWebsites } from "@/data/content";
 const WebsiteShowcase = () => (
   <section id="sites" aria-labelledby="sites-heading" className="scroll-mt-20 py-16 md:py-24">
     <div className="container">
-      <div className="grid gap-5 lg:grid-cols-[1.25fr_1fr] lg:items-end">
+      <div data-reveal className="grid gap-5 lg:grid-cols-[1.25fr_1fr] lg:items-end">
         <div>
           <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-accent">
             <Globe className="h-4 w-4" /> Les jeunes créateurs
@@ -16,9 +16,9 @@ const WebsiteShowcase = () => (
           Des idées devenues réalité. Découvrez les univers qu'ils ont imaginés et créés pendant les Vacances Intelligentes.
         </p>
       </div>
-      <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="reveal-group mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {childrenWebsites.map((site, index) => (
-          <article key={site.url} className="showcase-card min-w-0 overflow-hidden rounded-lg border border-border bg-card">
+          <article key={site.url} data-reveal className="showcase-card min-w-0 overflow-hidden rounded-lg border border-border bg-card">
             <Button asChild variant="ghost" className="group block h-auto w-full whitespace-normal rounded-none p-0 text-left font-normal hover:bg-card hover:text-card-foreground">
               <a href={site.url} target="_blank" rel="noopener noreferrer" aria-label={`Visiter le site de ${site.name} (nouvel onglet)`}>
                 <div className="relative aspect-video overflow-hidden border-b border-border bg-secondary">
