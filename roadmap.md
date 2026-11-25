@@ -1,7 +1,7 @@
 # Current request
 
-- [ ] Require telephone and WhatsApp numbers for both parent and child registration; preserve existing requests.
-- [ ] Verify missing contacts are rejected and valid requests still save privately.
+- [x] Require telephone and WhatsApp numbers for both parent and child registration; preserve existing requests.
+- [x] Verify missing contacts are rejected and valid requests still save privately.
 
 ## Previous contact update
 
