@@ -1,5 +1,10 @@
 # Current request
 
+- [ ] Require telephone and WhatsApp numbers for both parent and child registration; preserve existing requests.
+- [ ] Verify missing contacts are rejected and valid requests still save privately.
+
+## Previous contact update
+
 - [x] Remove the interests section; retain guardian name, email and telephone, and add a separate WhatsApp contact number.
 - [x] Save and validate the WhatsApp contact privately; verify parent/child submissions and phone/desktop layouts.
 

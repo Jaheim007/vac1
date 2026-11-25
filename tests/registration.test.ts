@@ -33,11 +33,21 @@ describe("parent and child programme registration", () => {
     expect(registrationSchema.safeParse({ ...valid, guardian_whatsapp: "not a number" }).success).toBe(false);
     expect(registrationSchema.safeParse({ ...valid, guardian_whatsapp: "+ (1) -" }).success).toBe(false);
   });
-  test("keeps contact numbers optional for existing registrations", () => {
-    const { guardian_whatsapp, ...previousForm } = valid;
-    const result = registrationSchema.safeParse({ ...previousForm, guardian_phone: "" });
-    expect(result.success).toBe(true);
-    if (result.success) expect(result.data.guardian_whatsapp).toBe("");
+  test("telephone is mandatory for parent and child registrations", () => {
+    for (const applicant_type of ["parent", "youth"]) {
+      const submission = { ...valid, applicant_type, guardian_consent: applicant_type === "parent" ? true : null };
+      for (const guardian_phone of ["", "   ", undefined, null]) {
+        expect(registrationSchema.safeParse({ ...submission, guardian_phone }).success).toBe(false);
+      }
+    }
+  });
+  test("WhatsApp is mandatory for parent and child registrations", () => {
+    for (const applicant_type of ["parent", "youth"]) {
+      const submission = { ...valid, applicant_type, guardian_consent: applicant_type === "parent" ? true : null };
+      for (const guardian_whatsapp of ["", "   ", undefined, null]) {
+        expect(registrationSchema.safeParse({ ...submission, guardian_whatsapp }).success).toBe(false);
+      }
+    }
   });
   test("accepts a parent registration", () => {
     const result = registrationSchema.safeParse(valid);

@@ -8,3 +8,4 @@
 - Keep silent ceremony previews separate from explicitly opened, sound-enabled video playback; pause offscreen/background previews and avoid autoplay when reduced motion or data saving is enabled.
 - Submit programme registration requests through a public, validated edge function to a service-only table; guardian contact stays private and registration does not require an account or grant application privileges.
 - Keep the registration validation schema in the function's directory and reuse it in the form and tests so both runtimes enforce the same input rules.
+- Enforce contact-number validation on inserts and contact-field updates with a database trigger; this preserves legacy submissions during unrelated follow-up updates.

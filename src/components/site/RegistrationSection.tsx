@@ -138,13 +138,13 @@ const RegistrationSection = () => {
                     </div>
                     <div className="grid gap-4 sm:grid-cols-2">
                       <div>
-                        <Label htmlFor="guardian-phone">Téléphone <span className="font-normal text-muted-foreground">(facultatif)</span></Label>
-                        <Input id="guardian-phone" type="tel" autoComplete="section-guardian tel" maxLength={30} className="mt-2" {...register("guardian_phone")} {...inputA11y("guardian_phone")} />
+                        <Label htmlFor="guardian-phone">Téléphone *</Label>
+                        <Input id="guardian-phone" type="tel" required autoComplete="section-guardian tel" maxLength={30} className="mt-2" {...register("guardian_phone")} {...inputA11y("guardian_phone")} />
                         {errorFor("guardian_phone")}
                       </div>
                       <div>
-                        <Label htmlFor="guardian-whatsapp">WhatsApp <span className="font-normal text-muted-foreground">(facultatif)</span></Label>
-                        <Input id="guardian-whatsapp" type="tel" inputMode="tel" autoComplete="off" maxLength={30} className="mt-2" {...register("guardian_whatsapp")} {...inputA11y("guardian_whatsapp")} />
+                        <Label htmlFor="guardian-whatsapp">WhatsApp *</Label>
+                        <Input id="guardian-whatsapp" type="tel" required inputMode="tel" autoComplete="off" maxLength={30} className="mt-2" {...register("guardian_whatsapp")} {...inputA11y("guardian_whatsapp")} />
                         {errorFor("guardian_whatsapp")}
                       </div>
                     </div>
