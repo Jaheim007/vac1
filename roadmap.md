@@ -1,7 +1,7 @@
 # Current request
 
-- [ ] Remove the interests section; retain guardian name, email and telephone, and add a separate WhatsApp contact number.
-- [ ] Save and validate the WhatsApp contact privately; verify parent/child submissions and phone/desktop layouts.
+- [x] Remove the interests section; retain guardian name, email and telephone, and add a separate WhatsApp contact number.
+- [x] Save and validate the WhatsApp contact privately; verify parent/child submissions and phone/desktop layouts.
 
 ## Previous registration update
 
