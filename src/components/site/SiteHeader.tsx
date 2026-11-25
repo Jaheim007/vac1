@@ -21,12 +21,13 @@ const SiteHeader = () => {
         <Link to="/" aria-label="Hacktualiz — accueil">
           <img src={logo.url} alt="Hacktualiz" className="h-11 w-auto" />
         </Link>
-        <nav aria-label="Navigation principale" className="hidden items-center gap-6 lg:flex">
+        <nav aria-label="Navigation principale" className="hidden items-center gap-4 xl:gap-6 lg:flex">
           {links.map((l) => (
             <a key={l.href} href={l.href} className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary">
               {l.label}
             </a>
           ))}
+          <Button asChild size="sm" className="bg-accent text-accent-foreground hover:bg-accent/90"><a href="/#inscription">S'inscrire</a></Button>
         </nav>
         <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(!open)} aria-label={open ? "Fermer le menu" : "Ouvrir le menu"} aria-expanded={open} aria-controls="mobile-menu">
           {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -39,6 +40,7 @@ const SiteHeader = () => {
               {l.label}
             </a>
           ))}
+          <div className="px-6 pb-4"><Button asChild className="w-full bg-accent text-accent-foreground hover:bg-accent/90"><a href="/#inscription" onClick={() => setOpen(false)}>S'inscrire</a></Button></div>
         </nav>
       )}
     </header>

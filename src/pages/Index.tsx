@@ -8,6 +8,7 @@ import SiteHeader from "@/components/site/SiteHeader";
 import WorkList from "@/components/site/WorkList";
 import WebsiteShowcase from "@/components/site/WebsiteShowcase";
 import CelebrationVideo from "@/components/site/CelebrationVideo";
+import RegistrationSection from "@/components/site/RegistrationSection";
 import Footer from "@/components/Footer";
 import { gallery, intelligences, intelligenceWork, intelligenceIllustrations, childrenWebsites, personalWork } from "@/data/content";
 
@@ -40,7 +41,7 @@ const Index = () => {
               <a href="#sites">Découvrir leurs sites <ArrowRight /></a>
             </Button>
             <Button asChild size="lg" variant="outline" className="border-primary-foreground/40 bg-transparent px-5 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground">
-              <a href="#video">Voir le film</a>
+              <a href="#inscription">S'inscrire</a>
             </Button>
           </div>
         </div>
@@ -142,6 +143,8 @@ const Index = () => {
           </div>
         </div>
       </section>
+
+      <RegistrationSection />
 
       <Dialog open={Boolean(selectedPhoto)} onOpenChange={(open) => { if (!open) setLightbox(null); }}>
         <DialogContent className="w-[calc(100%-2rem)] max-w-6xl gap-0 overflow-hidden border-border bg-background p-2 pt-12">

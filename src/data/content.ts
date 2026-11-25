@@ -2,14 +2,14 @@ import g1 from "@/assets/graduation-1.jpg.asset.json";
 import g2 from "@/assets/graduation-2.jpg.asset.json";
 import g3 from "@/assets/graduation-3.jpg.asset.json";
 import g4 from "@/assets/graduation-4.jpg.asset.json";
-import linguistic from "@/assets/intelligence-linguistique.webp.asset.json";
-import logical from "@/assets/intelligence-logique.webp.asset.json";
-import spatial from "@/assets/intelligence-spatiale.webp.asset.json";
-import bodily from "@/assets/intelligence-corporelle.webp.asset.json";
-import musical from "@/assets/intelligence-musicale.webp.asset.json";
-import interpersonal from "@/assets/intelligence-interpersonnelle.webp.asset.json";
-import intrapersonal from "@/assets/intelligence-intrapersonnelle.webp.asset.json";
-import naturalist from "@/assets/intelligence-naturaliste.webp.asset.json";
+import linguistic from "@/assets/intelligence-editorial-linguistique.webp.asset.json";
+import logical from "@/assets/intelligence-editorial-logique.webp.asset.json";
+import spatial from "@/assets/intelligence-editorial-spatiale.webp.asset.json";
+import bodily from "@/assets/intelligence-editorial-corporelle.webp.asset.json";
+import musical from "@/assets/intelligence-editorial-musicale.webp.asset.json";
+import interpersonal from "@/assets/intelligence-editorial-interpersonnelle.webp.asset.json";
+import intrapersonal from "@/assets/intelligence-editorial-intrapersonnelle.webp.asset.json";
+import naturalist from "@/assets/intelligence-editorial-naturaliste.webp.asset.json";
 import davidWebsite from "@/assets/david-website.webp.asset.json";
 import benoitWebsite from "@/assets/benoit-website.webp.asset.json";
 import malikaWebsite from "@/assets/malika-website.webp.asset.json";
@@ -116,14 +116,14 @@ export const celebration = {
 };
 
 export const intelligenceIllustrations: Record<string, { src: string; alt: string }> = {
-  "01": { src: linguistic.url, alt: "Livre ouvert et bulle de dialogue, illustration de l'intelligence linguistique" },
-  "02": { src: logical.url, alt: "Règle, compas et formes géométriques" },
-  "03": { src: spatial.url, alt: "Crayon, cube en perspective et carte pliée" },
-  "04": { src: bodily.url, alt: "Enfant jouant au football" },
-  "05": { src: musical.url, alt: "Djembé et notes de musique" },
-  "06": { src: interpersonal.url, alt: "Deux personnes qui discutent" },
-  "07": { src: intrapersonal.url, alt: "Journal, stylo et miroir, symboles de la connaissance de soi" },
-  "08": { src: naturalist.url, alt: "Feuille, plante en pot et coccinelle" },
+  "01": { src: linguistic.url, alt: "Illustration peinte d'une jeune fille racontant une histoire avec un livre ouvert" },
+  "02": { src: logical.url, alt: "Illustration peinte d'un garçon résolvant un puzzle géométrique" },
+  "03": { src: spatial.url, alt: "Illustration peinte d'une jeune fille dessinant une maquette de maison" },
+  "04": { src: bodily.url, alt: "Illustration peinte d'un adolescent maîtrisant un ballon de football" },
+  "05": { src: musical.url, alt: "Illustration peinte d'une adolescente jouant du djembé" },
+  "06": { src: interpersonal.url, alt: "Illustration peinte de deux adolescents qui échangent et s'écoutent" },
+  "07": { src: intrapersonal.url, alt: "Illustration peinte d'une jeune fille réfléchissant en écrivant dans son journal" },
+  "08": { src: naturalist.url, alt: "Illustration peinte d'un garçon observant une plante à la loupe dans un jardin" },
 };
 
 export const gallery = [

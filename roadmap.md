@@ -1,5 +1,12 @@
 # Current request
 
+- [ ] Remove the large blue video overlay while retaining preview pause and film opening controls.
+- [ ] Add private Supabase registration requests for parent and young-person submissions, with guardian contact and validated inputs.
+- [ ] Replace all eight intelligence illustrations with a cohesive, more expressive editorial set.
+- [ ] Verify registration storage, privacy, video controls, and mobile/desktop layouts.
+
+## Previous motion update
+
 - [x] Expand the showcase to all ten supplied websites, with authentic previews for the four new entries.
 - [x] Add an animated, silent video preview and a larger player with sound and native controls.
 - [x] Add restrained entrance and scroll animations that respect reduced-motion preferences.

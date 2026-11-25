@@ -1,1 +1,4 @@
 project_id = "gpasevakhtyzxxhauorp"
+
+[functions.register-interest]
+verify_jwt = false

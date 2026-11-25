@@ -6,3 +6,5 @@
 - Convert uploaded HDR videos to H.264/AAC SDR MP4 with fast-start metadata before serving; this keeps playback and colors consistent across browsers.
 - Use one page-root IntersectionObserver for entrance reveals; show content without JavaScript and bypass motion for reduced-motion users to preserve access and performance.
 - Keep silent ceremony previews separate from explicitly opened, sound-enabled video playback; pause offscreen/background previews and avoid autoplay when reduced motion or data saving is enabled.
+- Submit programme registration requests through a public, validated edge function to a service-only table; guardian contact stays private and registration does not require an account or grant application privileges.
+- Keep the registration validation schema in the function's directory and reuse it in the form and tests so both runtimes enforce the same input rules.

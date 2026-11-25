@@ -27,7 +27,7 @@ const CelebrationVideo = () => {
       if (allowed && visible && !open && !previewPaused && !document.hidden) {
         if (!video.getAttribute("src")) video.src = celebration.preview;
         video.muted = true;
-        void video.play().catch(() => { /* The poster and explicit play button remain available. */ });
+        void video.play().catch(() => { /* The poster and explicit film-opening control remain available. */ });
       } else video.pause();
     };
 
@@ -60,11 +60,6 @@ const CelebrationVideo = () => {
         <div ref={previewFrame} data-reveal className="relative aspect-video overflow-hidden rounded-lg bg-foreground">
           <video ref={preview} poster={celebration.poster} muted loop playsInline preload="none" aria-hidden="true" className="h-full w-full object-cover" />
           <div aria-hidden="true" className="video-scrim pointer-events-none absolute inset-0" />
-          <Button variant="ghost" onClick={() => { setError(false); setOpen(true); }} aria-label="Lire la vidéo de la célébration" className="group absolute inset-0 h-full w-full rounded-none p-0 hover:bg-transparent">
-            <span className="flex h-16 w-16 items-center justify-center rounded-full border border-primary-foreground/50 bg-primary text-primary-foreground shadow-lg transition-transform motion-safe:group-hover:scale-110 md:h-24 md:w-24">
-              <Play className="ml-1 h-6 w-6 fill-current md:h-8 md:w-8" />
-            </span>
-          </Button>
           <span aria-hidden="true" className="pointer-events-none absolute bottom-4 left-5 hidden text-sm font-semibold text-primary-foreground sm:block">La célébration · 00:19</span>
           {previewAllowed && (
             <Tooltip>

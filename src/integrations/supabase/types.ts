@@ -14,7 +14,60 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      registration_requests: {
+        Row: {
+          abuse_key: string
+          applicant_type: string
+          created_at: string
+          guardian_consent: boolean | null
+          guardian_email: string
+          guardian_name: string
+          guardian_phone: string | null
+          id: string
+          interests: string[]
+          participant_age: number | null
+          participant_first_name: string
+          privacy_acknowledged: boolean
+          status: string
+          submission_token: string
+          updated_at: string
+        }
+        Insert: {
+          abuse_key: string
+          applicant_type: string
+          created_at?: string
+          guardian_consent?: boolean | null
+          guardian_email: string
+          guardian_name: string
+          guardian_phone?: string | null
+          id?: string
+          interests?: string[]
+          participant_age?: number | null
+          participant_first_name: string
+          privacy_acknowledged: boolean
+          status?: string
+          submission_token: string
+          updated_at?: string
+        }
+        Update: {
+          abuse_key?: string
+          applicant_type?: string
+          created_at?: string
+          guardian_consent?: boolean | null
+          guardian_email?: string
+          guardian_name?: string
+          guardian_phone?: string | null
+          id?: string
+          interests?: string[]
+          participant_age?: number | null
+          participant_first_name?: string
+          privacy_acknowledged?: boolean
+          status?: string
+          submission_token?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
